@@ -1,362 +1,393 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Search for Justice — Human Rights, Truth and Accountability.">
+<meta name="description" content="The Search for Justice — an independent human rights documentation project.">
 <title>The Search for Justice</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 :root {
-  --black: #080808;
-  --gold: #b99a70;
-  --white: #eeeeee;
-  --grey: #aaaaaa;
+  --black: #090909;
+  --panel: #111111;
+  --gold: #c6a45b;
+  --white: #eeeeea;
+  --muted: #aaa69d;
+  --line: #35332e;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
   background: var(--black);
   color: var(--white);
   font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
 }
-
-/* NAVIGATION */
+a { color: inherit; text-decoration: none; }
 
 nav {
-  min-height: 78px;
+  min-height: 82px;
+  padding: 16px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 6%;
-  border-bottom: 1px solid #292929;
+  gap: 22px;
+  flex-wrap: wrap;
   background: #080808;
+  border-bottom: 1px solid var(--line);
 }
-
 .logo {
-  font-size: 18px;
-  letter-spacing: 3px;
+  font-size: 19px;
+  letter-spacing: 2px;
+  white-space: nowrap;
 }
-
-.logo span {
-  color: var(--gold);
-}
-
+.logo span { color: var(--gold); }
 .nav-links {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 25px;
-}
-
-.nav-links a {
-  color: #cccccc;
-  text-decoration: none;
+  flex-wrap: wrap;
   font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  transition: color .3s;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .5px;
 }
+.nav-links a:hover { color: var(--gold); }
 
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 85vh;
+.language {
   display: flex;
   align-items: center;
-  padding: 8%;
-
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(8,8,8,.98) 0%,
-      rgba(8,8,8,.82) 45%,
-      rgba(8,8,8,.25) 100%
-    ),
-    linear-gradient(
-      0deg,
-      #080808 0%,
-      transparent 35%
-    ),
-    url('cover.jpeg');
-
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  gap: 8px;
+  font-family: Arial, sans-serif;
 }
-
-.content {
-  max-width: 700px;
-}
-
-.tag {
+.language select {
+  background: #171717;
   color: var(--gold);
-  letter-spacing: 5px;
+  border: 1px solid #51452d;
+  padding: 9px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 80px 9%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65) 48%, rgba(0,0,0,.12)),
+    url("cover.jpeg") center/cover no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+.hero-content { max-width: 590px; }
+.eyebrow {
+  color: var(--gold);
   font-family: Arial, sans-serif;
   font-size: 12px;
-  margin-bottom: 30px;
-}
-
-h1 {
-  font-size: clamp(48px, 8vw, 100px);
-  line-height: 1;
-  font-weight: normal;
-  margin-bottom: 30px;
-}
-
-h1 span {
-  color: var(--gold);
-}
-
-.line {
-  width: 80px;
-  height: 2px;
-  background: var(--gold);
-  margin: 32px 0;
-}
-
-.description {
-  font-family: Arial, sans-serif;
-  color: #cccccc;
-  font-size: 17px;
-  line-height: 1.9;
-  max-width: 550px;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 35px;
-  padding: 15px 28px;
-  border: 1px solid var(--gold);
-  color: var(--white);
-  text-decoration: none;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-  transition: all .3s;
-}
-
-.button:hover {
-  background: var(--gold);
-  color: #080808;
-}
-
-/* CONTENT SECTIONS */
-
-section {
-  padding: 90px 8%;
-  border-top: 1px solid #292929;
-}
-
-section h2 {
-  font-size: 38px;
-  font-weight: normal;
+  letter-spacing: 3px;
   margin-bottom: 25px;
 }
-
-section h2 span {
-  color: var(--gold);
-}
-
-section p {
-  font-family: Arial, sans-serif;
-  color: var(--grey);
-  line-height: 2;
-  max-width: 800px;
-  font-size: 16px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 40px;
-}
-
-.card {
-  background: #141414;
-  border: 1px solid #303030;
-  padding: 30px;
-}
-
-.card h3 {
-  color: var(--gold);
-  margin-bottom: 15px;
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
   font-weight: normal;
+  text-transform: uppercase;
+  margin-bottom: 25px;
 }
-
-/* FOOTER */
-
-footer {
-  padding: 40px 8%;
-  text-align: center;
-  color: #777777;
-  border-top: 1px solid #292929;
+.hero h1 span { color: var(--gold); }
+.hero p {
+  color: #d0cdc6;
+  font-size: 18px;
+  max-width: 530px;
+  margin-bottom: 32px;
+}
+.main-button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  padding: 13px 24px;
+  color: var(--gold);
   font-family: Arial, sans-serif;
   font-size: 12px;
-  line-height: 2;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+.main-button:hover {
+  background: var(--gold);
+  color: #090909;
 }
 
-/* MOBILE */
+section {
+  padding: 90px 10%;
+  border-bottom: 1px solid var(--line);
+}
+.section-label {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+section h2 {
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+.section-text {
+  color: var(--muted);
+  max-width: 800px;
+  font-size: 17px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+  min-height: 175px;
+}
+.card h3 {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+.card p { color: var(--muted); font-size: 15px; }
 
-@media (max-width: 700px) {
-  nav {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
-  }
+footer {
+  text-align: center;
+  padding: 45px 8%;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer strong {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
 
-  .nav-links {
-    gap: 15px;
-  }
+body.rtl {
+  direction: rtl;
+  font-family: Tahoma, Arial, sans-serif;
+}
+body.rtl .hero {
+  background:
+    linear-gradient(270deg, rgba(0,0,0,.94), rgba(0,0,0,.65) 48%, rgba(0,0,0,.12)),
+    url("cover.jpeg") center/cover no-repeat;
+}
+body.rtl .eyebrow,
+body.rtl .nav-links,
+body.rtl .language,
+body.rtl .main-button {
+  letter-spacing: 0;
+}
+body.rtl .hero h1 {
+  text-transform: none;
+  line-height: 1.5;
+}
+body.rtl .hero p { line-height: 2; }
 
-  .hero {
-    min-height: 75vh;
-    padding: 65px 7%;
-    background-position: center;
-  }
-
-  h1 {
-    font-size: 53px;
-  }
-
-  section {
-    padding: 65px 7%;
-  }
+@media (max-width: 850px) {
+  nav { justify-content: center; }
+  .nav-links { gap: 15px; }
+  .hero { min-height: 550px; padding: 65px 7%; }
+  .cards { grid-template-columns: 1fr; }
+  section { padding: 65px 7%; }
+}
+@media (max-width: 480px) {
+  .logo { font-size: 16px; }
+  .nav-links { font-size: 11px; gap: 12px; }
+  .hero h1 { font-size: 43px; }
+  .hero p { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
-
 <nav>
-  <div class="logo">
-    THE SEARCH <span>FOR JUSTICE</span>
-  </div>
+  <a class="logo" href="#home">THE SEARCH FOR <span>JUSTICE</span></a>
 
   <div class="nav-links">
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#story">THE STORY</a>
-    <a href="#documentation">DOCUMENTATION</a>
-    <a href="#contact">CONTACT</a>
+    <a href="#story" data-i18n="navStory">MY STORY</a>
+    <a href="#timeline" data-i18n="navTimeline">TIMELINE</a>
+    <a href="#documentation" data-i18n="navDocs">DOCUMENTATION</a>
+    <a href="#investigation" data-i18n="navInvestigation">INVESTIGATION</a>
+    <a href="#contact" data-i18n="navContact">CONTACT</a>
+  </div>
+
+  <div class="language">
+    <span aria-hidden="true">◎</span>
+    <select id="languageSelect" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="fr">Français</option>
+    </select>
   </div>
 </nav>
 
-<main>
-
-<div class="hero" id="home">
-  <div class="content">
-
-    <div class="tag">
-      HUMAN RIGHTS · TRUTH · ACCOUNTABILITY
-    </div>
-
-    <h1>
-      THE SEARCH<br>
-      FOR <span>JUSTICE</span>
-    </h1>
-
-    <div class="line"></div>
-
-    <p class="description">
-      A personal testimony of war, displacement,
-      exploitation and the struggle for truth,
-      dignity and accountability.
-    </p>
-
-    <a class="button" href="#about">
-      DISCOVER THE STORY →
-    </a>
-
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow" data-i18n="eyebrow">HUMAN RIGHTS · TRUTH · ACCOUNTABILITY</div>
+    <h1 data-i18n="heroTitle">THE SEARCH<br>FOR <span>JUSTICE</span></h1>
+    <p data-i18n="heroText">A personal testimony of war, displacement, exploitation and the struggle for truth, dignity and accountability.</p>
+    <a href="#story" class="main-button" data-i18n="heroButton">DISCOVER THE STORY →</a>
   </div>
-</div>
+</header>
 
 <section id="about">
-  <h2>About <span>The Project</span></h2>
-
-  <p>
-    The Search for Justice is an independent
-    multilingual human rights documentation project.
-    It aims to preserve personal testimony,
-    document experiences and seek truth and
-    accountability.
-  </p>
+  <div class="section-label" data-i18n="aboutLabel">THE PROJECT</div>
+  <h2 data-i18n="aboutTitle">About The Project</h2>
+  <p class="section-text" data-i18n="aboutText">The Search for Justice is an independent human rights documentation project. It aims to preserve personal testimony, document experiences and seek truth and accountability.</p>
 </section>
 
 <section id="story">
-  <h2>The <span>Story</span></h2>
+  <div class="section-label" data-i18n="storyLabel">PERSONAL TESTIMONY</div>
+  <h2 data-i18n="storyTitle">My Story</h2>
+  <p class="section-text" data-i18n="storyText">Behind every testimony there is a human being, a journey and a search for dignity. This section will present the personal story in its full context, with care and accuracy.</p>
+</section>
 
-  <p>
-    Behind every testimony there is a human being,
-    a journey and a search for dignity.
-    This section will present the personal story
-    in its full context, with care and accuracy.
-  </p>
+<section id="timeline">
+  <div class="section-label" data-i18n="timelineLabel">THE JOURNEY</div>
+  <h2 data-i18n="timelineTitle">Timeline</h2>
+  <p class="section-text" data-i18n="timelineText">A chronological account of important events and experiences will be presented here, with dates and supporting context where available.</p>
 </section>
 
 <section id="documentation">
-  <h2>Documentation <span>& Evidence</span></h2>
-
+  <div class="section-label" data-i18n="docsLabel">RECORDS & MATERIALS</div>
+  <h2 data-i18n="docsTitle">Documentation & Evidence</h2>
   <div class="cards">
-
     <div class="card">
-      <h3>Personal Testimony</h3>
-      <p>
-        First-hand accounts and personal experiences.
-      </p>
+      <h3 data-i18n="card1Title">Personal Testimony</h3>
+      <p data-i18n="card1Text">First-hand accounts and personal experiences.</p>
     </div>
-
     <div class="card">
-      <h3>Official Correspondence</h3>
-      <p>
-        Relevant institutional letters and responses.
-      </p>
+      <h3 data-i18n="card2Title">Official Correspondence</h3>
+      <p data-i18n="card2Text">Relevant institutional letters and responses.</p>
     </div>
-
     <div class="card">
-      <h3>Complaints & Records</h3>
-      <p>
-        Documented complaints and their recorded status.
-      </p>
+      <h3 data-i18n="card3Title">Complaints & Records</h3>
+      <p data-i18n="card3Text">Documented complaints and their recorded status.</p>
     </div>
-
   </div>
 </section>
 
-<section id="contact">
-  <h2>Contact <span>Us</span></h2>
-
-  <p>
-    For journalistic, legal and human rights enquiries,
-    further contact information will be provided here.
-  </p>
+<section id="investigation">
+  <div class="section-label" data-i18n="investigationLabel">TRUTH & ACCOUNTABILITY</div>
+  <h2 data-i18n="investigationTitle">Investigation</h2>
+  <p class="section-text" data-i18n="investigationText">This section will present relevant questions, documented information and the status of matters raised with institutions. Claims will be clearly distinguished from independently established facts.</p>
 </section>
 
-</main>
+<section id="contact">
+  <div class="section-label" data-i18n="contactLabel">GET IN TOUCH</div>
+  <h2 data-i18n="contactTitle">Contact</h2>
+  <p class="section-text" data-i18n="contactText">For journalistic, legal and human rights enquiries, further contact information will be provided here.</p>
+</section>
 
 <footer>
-  THE SEARCH FOR JUSTICE<br>
-  HUMAN RIGHTS · TRUTH · DIGNITY · ACCOUNTABILITY
-  <br><br>
-  This platform distinguishes personal testimony,
-  documented facts and allegations not independently established.
-  <br>
-  © 2026 The Search for Justice
+  <strong>THE SEARCH FOR JUSTICE</strong>
+  <p data-i18n="footerLine">HUMAN RIGHTS · TRUTH · DIGNITY · ACCOUNTABILITY</p>
+  <p data-i18n="disclaimer">This platform distinguishes personal testimony, documented facts and allegations not independently established.</p>
+  <p>© 2026 The Search for Justice</p>
 </footer>
 
+<script>
+const translations = {
+en: {
+navStory:"MY STORY", navTimeline:"TIMELINE", navDocs:"DOCUMENTATION",
+navInvestigation:"INVESTIGATION", navContact:"CONTACT",
+eyebrow:"HUMAN RIGHTS · TRUTH · ACCOUNTABILITY",
+heroTitle:'THE SEARCH<br>FOR <span>JUSTICE</span>',
+heroText:"A personal testimony of war, displacement, exploitation and the struggle for truth, dignity and accountability.",
+heroButton:"DISCOVER THE STORY →",
+aboutLabel:"THE PROJECT", aboutTitle:"About The Project",
+aboutText:"The Search for Justice is an independent human rights documentation project. It aims to preserve personal testimony, document experiences and seek truth and accountability.",
+storyLabel:"PERSONAL TESTIMONY", storyTitle:"My Story",
+storyText:"Behind every testimony there is a human being, a journey and a search for dignity. This section will present the personal story in its full context, with care and accuracy.",
+timelineLabel:"THE JOURNEY", timelineTitle:"Timeline",
+timelineText:"A chronological account of important events and experiences will be presented here, with dates and supporting context where available.",
+docsLabel:"RECORDS & MATERIALS", docsTitle:"Documentation & Evidence",
+card1Title:"Personal Testimony", card1Text:"First-hand accounts and personal experiences.",
+card2Title:"Official Correspondence", card2Text:"Relevant institutional letters and responses.",
+card3Title:"Complaints & Records", card3Text:"Documented complaints and their recorded status.",
+investigationLabel:"TRUTH & ACCOUNTABILITY", investigationTitle:"Investigation",
+investigationText:"This section will present relevant questions, documented information and the status of matters raised with institutions. Claims will be clearly distinguished from independently established facts.",
+contactLabel:"GET IN TOUCH", contactTitle:"Contact",
+contactText:"For journalistic, legal and human rights enquiries, further contact information will be provided here.",
+footerLine:"HUMAN RIGHTS · TRUTH · DIGNITY · ACCOUNTABILITY",
+disclaimer:"This platform distinguishes personal testimony, documented facts and allegations not independently established."
+},
+ar: {
+navStory:"قصتي", navTimeline:"التسلسل الزمني", navDocs:"التوثيق",
+navInvestigation:"التحقيق", navContact:"التواصل",
+eyebrow:"حقوق الإنسان · الحقيقة · المساءلة",
+heroTitle:'البحث<br>عن <span>العدالة</span>',
+heroText:"شهادة شخصية عن الحرب والنزوح والاستغلال، وعن الكفاح من أجل الحقيقة والكرامة والمساءلة.",
+heroButton:"اكتشف القصة ←",
+aboutLabel:"المشروع", aboutTitle:"حول المشروع",
+aboutText:"البحث عن العدالة هو مشروع مستقل لتوثيق قضايا حقوق الإنسان. يهدف إلى حفظ الشهادات الشخصية وتوثيق التجارب والسعي إلى الحقيقة والمساءلة.",
+storyLabel:"شهادة شخصية", storyTitle:"قصتي",
+storyText:"وراء كل شهادة إنسان ورحلة وبحث عن الكرامة. سيعرض هذا القسم القصة الشخصية في سياقها الكامل، بعناية ودقة.",
+timelineLabel:"الرحلة", timelineTitle:"التسلسل الزمني",
+timelineText:"سيُعرض هنا تسلسل زمني للأحداث والتجارب المهمة، مع التواريخ والسياق الداعم حيثما توفرت المعلومات.",
+docsLabel:"السجلات والمواد", docsTitle:"التوثيق والأدلة",
+card1Title:"الشهادة الشخصية", card1Text:"روايات مباشرة وتجارب شخصية.",
+card2Title:"المراسلات الرسمية", card2Text:"الرسائل والردود ذات الصلة الصادرة عن المؤسسات.",
+card3Title:"الشكاوى والسجلات", card3Text:"الشكاوى الموثقة وحالتها المسجلة.",
+investigationLabel:"الحقيقة والمساءلة", investigationTitle:"التحقيق",
+investigationText:"سيعرض هذا القسم الأسئلة ذات الصلة والمعلومات الموثقة وحالة المسائل التي أُثيرت مع المؤسسات. وسيتم التمييز بوضوح بين الادعاءات والحقائق المثبتة بشكل مستقل.",
+contactLabel:"تواصل معنا", contactTitle:"التواصل",
+contactText:"سيتم توفير معلومات التواصل للاستفسارات الصحفية والقانونية والمتعلقة بحقوق الإنسان.",
+footerLine:"حقوق الإنسان · الحقيقة · الكرامة · المساءلة",
+disclaimer:"تميّز هذه المنصة بين الشهادة الشخصية والحقائق الموثقة والادعاءات التي لم يتم التحقق منها بشكل مستقل."
+},
+fr: {
+navStory:"MON HISTOIRE", navTimeline:"CHRONOLOGIE", navDocs:"DOCUMENTATION",
+navInvestigation:"ENQUÊTE", navContact:"CONTACT",
+eyebrow:"DROITS HUMAINS · VÉRITÉ · RESPONSABILITÉ",
+heroTitle:'À LA RECHERCHE<br>DE LA <span>JUSTICE</span>',
+heroText:"Un témoignage personnel sur la guerre, le déplacement, l'exploitation et la lutte pour la vérité, la dignité et la responsabilité.",
+heroButton:"DÉCOUVRIR L’HISTOIRE →",
+aboutLabel:"LE PROJET", aboutTitle:"À propos du projet",
+aboutText:"À la recherche de la justice est un projet indépendant de documentation des droits humains. Il vise à préserver les témoignages personnels, documenter les expériences et rechercher la vérité et la responsabilité.",
+storyLabel:"TÉMOIGNAGE PERSONNEL", storyTitle:"Mon histoire",
+storyText:"Derrière chaque témoignage se trouvent une personne, un parcours et une quête de dignité. Cette section présentera l'histoire personnelle dans son contexte complet, avec soin et précision.",
+timelineLabel:"LE PARCOURS", timelineTitle:"Chronologie",
+timelineText:"Une présentation chronologique des événements et expériences importants sera proposée ici, avec les dates et le contexte disponible.",
+docsLabel:"DOSSIERS ET DOCUMENTS", docsTitle:"Documentation et éléments de preuve",
+card1Title:"Témoignage personnel", card1Text:"Récits de première main et expériences personnelles.",
+card2Title:"Correspondance officielle", card2Text:"Lettres et réponses pertinentes des institutions.",
+card3Title:"Plaintes et dossiers", card3Text:"Plaintes documentées et état de leur traitement.",
+investigationLabel:"VÉRITÉ ET RESPONSABILITÉ", investigationTitle:"Enquête",
+investigationText:"Cette section présentera les questions pertinentes, les informations documentées et l'état des démarches auprès des institutions. Les allégations seront clairement distinguées des faits établis de manière indépendante.",
+contactLabel:"PRENDRE CONTACT", contactTitle:"Contact",
+contactText:"Des coordonnées seront fournies pour les demandes journalistiques, juridiques et relatives aux droits humains.",
+footerLine:"DROITS HUMAINS · VÉRITÉ · DIGNITÉ · RESPONSABILITÉ",
+disclaimer:"Cette plateforme distingue les témoignages personnels, les faits documentés et les allégations qui n'ont pas été vérifiées de manière indépendante."
+}
+};
+
+const selector = document.getElementById("languageSelect");
+
+function setLanguage(lang) {
+  const t = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", lang === "ar");
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (t[key] !== undefined) element.innerHTML = t[key];
+  });
+  selector.value = lang;
+}
+
+selector.addEventListener("change", event => setLanguage(event.target.value));
+setLanguage("en");
+</script>
 </body>
 </html>
