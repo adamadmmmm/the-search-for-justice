@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#080808" name="theme-color"/>
+<meta content="The Search for Justice — a personal testimony about war, displacement, exploitation and the pursuit of truth and accountability." name="description"/>
+<title>The Search for Justice | A Voice Seeking Justice</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --black: #070707;
+      --black-soft: #0d0d0d;
+      --panel: #121212;
+      --panel-light: #191919;
+      --gold: #d6a83f;
+      --gold-bright: #f2ca69;
+      --gold-muted: #9e7930;
+      --white: #f5f1e8;
+      --muted: #b9b4a9;
+      --line: rgba(214,168,63,.34);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--gold); color: #080808; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px clamp(20px, 5vw, 72px);
+      background: rgba(5,5,5,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      white-space: nowrap;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 27px);
+      font-weight: 700;
+      letter-spacing: .055em;
+    }
+    .brand-mark {
+      color: var(--gold-bright);
+      font-size: 34px;
+      line-height: 1;
+    }
+    .brand span:last-child strong { color: var(--gold-bright); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 32px);
+    }
+    .nav a {
+      color: #e7e2d8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .nav a:hover { color: var(--gold-bright); }
+    .menu-toggle {
+      display: none;
+      color: var(--gold-bright);
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: min(790px, calc(100vh - 76px));
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.88) 27%, rgba(0,0,0,.42) 56%, rgba(0,0,0,.08) 100%),
+        linear-gradient(0deg, rgba(0,0,0,.45), transparent 38%),
+        url("cover.jpeg") center 46% / cover no-repeat,
+        #080808;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(ellipse at 72% 45%, transparent 5%, rgba(0,0,0,.18) 72%);
+      pointer-events: none;
+    }
+    .hero-content {
+      width: min(var(--content), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 90px 0 105px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h1 {
+      max-width: 720px;
+      margin: 24px 0 22px;
+      font-family: var(--serif);
+      font-size: clamp(58px, 8.4vw, 112px);
+      line-height: .88;
+      letter-spacing: -.035em;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-shadow: 0 5px 28px rgba(0,0,0,.55);
+    }
+    h1 span { color: var(--gold-bright); }
+    .hero-rule {
+      width: min(420px, 70%);
+      height: 3px;
+      margin: 30px 0 26px;
+      background: linear-gradient(90deg, var(--gold-bright), rgba(214,168,63,0));
+    }
+    .hero-copy {
+      max-width: 560px;
+      color: #e4dfd5;
+      font-family: var(--serif);
+      font-size: clamp(21px, 2.4vw, 30px);
+      line-height: 1.28;
+      text-shadow: 0 2px 12px #000;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      min-height: 54px;
+      padding: 13px 25px;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: .25s ease;
+    }
+    .button:hover { background: var(--gold); color: #090909; transform: translateY(-2px); }
+    .button.primary { background: var(--gold); color: #080808; }
+    .button.primary:hover { background: var(--gold-bright); }
+
+    .section {
+      padding: clamp(76px, 10vw, 130px) 24px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .section:nth-of-type(even) { background: linear-gradient(135deg, #101010, #0a0a0a); }
+    .container { width: min(var(--content), 100%); margin: 0 auto; }
+    .section-heading { margin-bottom: 34px; }
+    .section-number {
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-top: 10px;
+      color: var(--white);
+      font-family: var(--serif);
+      font-size: clamp(42px, 5.4vw, 66px);
+      line-height: 1;
+      font-weight: 600;
+    }
+    .section-intro {
+      max-width: 720px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .gold-line { width: 58px; height: 2px; margin-top: 25px; background: var(--gold); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(35px, 7vw, 90px);
+      align-items: center;
+    }
+    .about-copy p { color: #d0cbc1; font-size: 15px; margin-bottom: 17px; }
+    .quote-panel {
+      padding: clamp(28px, 4vw, 48px);
+      background: linear-gradient(145deg, rgba(214,168,63,.16), rgba(255,255,255,.025));
+      border: 1px solid rgba(214,168,63,.5);
+      box-shadow: 0 20px 70px rgba(0,0,0,.22);
+    }
+    .quote-mark { color: var(--gold-bright); font-family: var(--serif); font-size: 76px; line-height: .7; }
+    .quote-panel blockquote {
+      margin: 18px 0;
+      color: #f4eddf;
+      font-family: var(--serif);
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.2;
+    }
+    .quote-panel small { color: var(--gold-bright); font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+
+    .story-layout { display: grid; grid-template-columns: .35fr 1fr; gap: 50px; }
+    .story-chapter { margin: 0 0 44px; padding: 0 0 34px; border-bottom: 1px solid rgba(214,168,63,.18); }
+    .story-chapter:last-child { border-bottom: 0; }
+    .story-chapter h3 { margin: 0 0 16px; color: var(--gold-bright); font-family: var(--serif); font-size: clamp(27px, 3vw, 36px); line-height: 1.1; }
+    .story-chapter h4 { margin: 24px 0 8px; color: #f1e8d7; font-family: var(--serif); font-size: 23px; }
+    .story-text p { margin-bottom: 16px; color: #d1ccc2; font-size: 14px; }
+    .story-text strong { color: #f1e7d2; }
+    .story-text .uncertain { color: #c8b98f; }
+    .status-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 34px; }
+    .status-item { padding: 23px; border: 1px solid rgba(214,168,63,.34); background: #111; }
+    .status-item h3 { color: var(--gold-bright); font-family: var(--serif); font-size: 25px; margin-bottom: 8px; }
+    .status-item p { color: var(--muted); font-size: 12px; }
+    .status-label { display: inline-block; margin-top: 14px; color: var(--gold-bright); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .timeline-item p strong { color: #e9ddc4; }
+    .story-label { color: var(--gold-bright); font-family: var(--serif); font-size: 27px; }
+    .story-text { max-width: 820px; }
+    .story-text p { margin-bottom: 19px; color: #d1ccc2; font-size: 15px; }
+    .notice {
+      margin-top: 32px;
+      padding: 18px 22px;
+      border-left: 2px solid var(--gold);
+      background: rgba(214,168,63,.08);
+      color: #d9d1c1;
+      font-size: 12px;
+    }
+
+    .timeline { margin-top: 45px; position: relative; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(var(--gold), rgba(214,168,63,.12));
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 36px 48px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--gold-bright);
+      background: var(--black);
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(214,168,63,.28);
+    }
+    .timeline-date { color: var(--gold-bright); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .timeline-item h3 { margin: 7px 0; font-family: var(--serif); font-size: 29px; font-weight: 600; }
+    .timeline-item p { max-width: 760px; color: var(--muted); font-size: 13px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .card {
+      min-height: 230px;
+      padding: 28px;
+      background: linear-gradient(145deg, #191919, #101010);
+      border: 1px solid rgba(214,168,63,.42);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--gold-bright); background: #1c1a15; }
+    .card-number { color: var(--gold-bright); font-family: var(--serif); font-size: 34px; }
+    .card h3 { margin: 13px 0 9px; font-family: var(--serif); font-size: 27px; }
+    .card p { color: var(--muted); font-size: 12px; }
+    .card .document-button { display: flex; width: 100%; min-height: 48px; margin: 13px 0 0; padding: 11px 14px; justify-content: flex-start; text-align: left; font-size: 10px; letter-spacing: .07em; line-height: 1.5; white-space: normal; }
+    .document-index { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; padding: 22px; border: 1px solid rgba(214,168,63,.42); background: #111; }
+    .document-index .button { min-height: 48px; padding: 11px 16px; font-size: 10px; letter-spacing: .06em; }
+    .document-index-title { flex: 0 0 100%; color: var(--gold-bright); font-family: var(--serif); font-size: 20px; margin-bottom: 2px; }
+    .record-status { display: inline-block; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--gold-bright); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 42px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .principle { padding: 28px; background: #101010; }
+    .principle h3 { color: var(--gold-bright); font-family: var(--serif); font-size: 25px; margin-bottom: 8px; }
+    .principle p { color: var(--muted); font-size: 12px; }
+
+    .contact-section { text-align: center; background: radial-gradient(ellipse at center, #252016 0%, #0d0d0d 62%); }
+    .contact-section .section-intro { margin-left: auto; margin-right: auto; }
+    .contact-note { max-width: 680px; margin: 28px auto 0; color: #aaa397; font-size: 11px; }
+
+    footer {
+      padding: 45px 24px 30px;
+      background: #050505;
+      text-align: center;
+    }
+    .footer-brand { color: var(--gold-bright); font-family: var(--serif); font-size: 25px; font-weight: 700; letter-spacing: .08em; }
+    .footer-tagline { margin: 9px 0 22px; color: #a9a295; font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .footer-disclaimer { max-width: 760px; margin: 0 auto; color: #817d75; font-size: 10px; }
+    .copyright { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(214,168,63,.18); color: #716d65; font-size: 9px; }
+
+    @media (max-width: 900px) {
+      .topbar { flex-wrap: wrap; }
+      .menu-toggle { display: inline-block; }
+      .nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 17px; padding: 14px 0 8px; }
+      .nav.open { display: flex; }
+      .hero { min-height: 690px; background-position: 58% center; }
+      .about-grid, .story-layout { grid-template-columns: 1fr; }
+      .cards, .principles, .status-list { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { min-height: 66px; padding: 12px 18px; }
+      .brand { font-size: 17px; gap: 8px; }
+      .brand-mark { font-size: 27px; }
+      .hero { min-height: 650px; background-position: 62% center; }
+      .hero-content { width: calc(100% - 38px); padding: 75px 0; }
+      h1 { font-size: clamp(53px, 15vw, 78px); }
+      .hero-copy { max-width: 390px; font-size: 22px; }
+      .section { padding: 72px 20px; }
+      .cards, .principles, .status-list { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  
+
+    .story-opening {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      color: #e1d9c9;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.1vw, 24px);
+      line-height: 1.55;
+    }
+    .story-interlude {
+      max-width: 820px;
+      margin: 0 auto 58px;
+      padding: 22px 30px;
+      border-left: 2px solid var(--gold-bright);
+      color: var(--gold-bright);
+      background: linear-gradient(90deg, rgba(214,168,63,.09), rgba(214,168,63,0));
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.8vw, 31px);
+      line-height: 1.3;
+    }
+    .story-chapter .notice { margin-top: 26px; }
+</style>
+<style>
+    .story-loading { min-height: 120px; color: var(--muted); padding: 24px 0; }
+  </style></head>
+<body id="top">
+<header class="topbar">
+<a aria-label="The Search for Justice home" class="brand" href="#top">
+<span aria-hidden="true" class="brand-mark">⚖</span>
+<span>THE SEARCH FOR <strong>JUSTICE</strong></span>
+</a>
+<button aria-controls="mainNav" aria-expanded="false" class="menu-toggle" id="menuToggle">MENU</button>
+<nav aria-label="Main navigation" class="nav" id="mainNav">
+<a href="#story">My Story</a>
+<a href="#timeline">Timeline</a>
+<a href="#documentation">Documentation</a>
+<a href="#investigation">Investigation</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<main>
+<section aria-labelledby="heroTitle" class="hero">
+<div class="hero-content">
+<div class="eyebrow">Human Rights · Truth · Accountability</div>
+<h1 id="heroTitle">The Search<br/>For <span>Justice</span></h1>
+<div class="hero-rule"></div>
+<p class="hero-copy">A personal testimony of war, displacement, exploitation and the struggle for truth and accountability.</p>
+<div class="hero-actions">
+<a class="button primary" href="#story">Discover the Story <span aria-hidden="true">→</span></a>
+<a class="button" href="#documentation">Explore the Records</a>
+</div>
+</div>
+</section>
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-copy">
+<div class="section-heading">
+<div class="section-number">01 — The Project</div>
+<h2>About the Project</h2>
+<div class="gold-line"></div>
+</div>
+<p><strong>The Search for Justice</strong> is an independent human rights documentation project created to present a personal account, preserve relevant records and seek truth and accountability.</p>
+<p>It aims to set out experiences in a clear chronology, distinguish personal testimony from documentary evidence, and provide careful context for matters that require independent examination.</p>
+</div>
+<aside class="quote-panel">
+<div class="quote-mark">“</div>
+<blockquote>Truth deserves to be heard. Every person deserves dignity, protection and justice.</blockquote>
+<small>A voice seeking justice</small>
+</aside>
+</div>
+</section>
+<section class="section" id="story"><div class="story-loading" id="story-content">Loading the personal testimony…</div></section>
+<section class="section" id="timeline">
+<div class="container">
+<div class="section-heading">
+<div class="section-number">03 — The Journey</div>
+<h2>The Timeline</h2>
+<p class="section-intro">This timeline brings together the main stages of my personal account and the documented complaint milestones. “Approx.” refers only to the calendar dates and durations, not to whether the events happened.</p>
+<div class="gold-line"></div>
+</div>
+<div class="timeline">
+<article class="timeline-item">
+<div class="timeline-date">2011–2013 · Approximate period</div>
+<h3>Syria: Deir ez-Zor, Al-Qusayr and other locations</h3>
+<p>Before going to Damascus, I was detained in field prisons in Deir ez-Zor, severely beaten and tortured until I lost consciousness, then transferred to the State Security Branch beside Al-Dallah roundabout. The later stages included pressure to join the Syrian army; separation from my older brother; detention and forced tunnel-digging in Al-Qusayr; movement through Al-Qaryatayn and the armed confrontation at Bab al-Hawa; later detention in Mayadin; forced mine-clearing in Deir ez-Zor; and detention by ISIS in Raqqa. The events are set out in the order they happened.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">Approx. 2013–2014</div>
+<h3>Turkey and the route through Europe</h3>
+<p>Approximately nine months in Turkey, including around four months working in Istanbul without being paid by the employer; periods of homelessness and sleeping on the streets; then travel through Edirne, Bulgaria, Sofia, Belgrade and Hungary. I was detained by Hungarian police inside Hungary and released after approximately 48 hours before travelling onwards to Germany.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2014 – June 2016</div>
+<h3>Krefeld, Germany</h3>
+<p>Approximately two and a half years in refugee accommodation created by converting a basketball court into a camp. I allege sexual abuse and exploitation by people I understood to be connected with the camp environment, and that my disclosure did not lead to effective protection. A German court rejected my asylum claim in June 2016.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">June 2016</div>
+<h3>Arrival in Calais, France</h3>
+<p>I arrived at the Calais Jungle in June 2016. I describe how Meagan McManus gained my trust, used my vulnerabilities and personal history against me, and subjected me to exploitation and physical and psychological abuse. The effects continued long after the direct abuse, damaging my ability to trust people, form friendships and build a stable life.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">Approx. March 2019</div>
+<h3>End of the period of direct exploitation described</h3>
+<p>My recollection is that the direct exploitation and abuse continued until approximately March 2019. Later concerns were based on indirect reports from friends, rather than direct threats received by me.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2019–2023</div>
+<h3>Following, intimidation and attempts to discredit me</h3>
+<p>During this period, I experienced people following me and monitoring the places I went. I feared they were trying to establish whether I was speaking about what had happened to me. I experienced this conduct as racist and intimidating, and believed that damaging my reputation was intended to make others dismiss me if I spoke publicly. Friends also told me that unidentified people had contacted them and made false statements about me. I could not identify everyone involved or establish who had arranged those contacts.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">April 2023</div>
+<h3>Arrival in the United Kingdom</h3>
+<p>I arrived in the UK and continued seeking protection and assistance.</p>
+<h3>Health investigations and psychological treatment</h3>
+<p>After arriving in the UK, I underwent investigations for tuberculosis (TB). A sputum test indicated TB, but I was not given treatment; a later blood test was reported as clear. I also received psychological and mental-health treatment.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">27 October 2023</div>
+<h3>UK asylum-accommodation warning letter</h3>
+<p>A warning letter was issued by the accommodation provider. The later Independent Examiner of Complaints report examined the handling of this warning and related service failures.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">November 2024</div>
+<h3>Refugee status granted in the United Kingdom</h3>
+<p>I was granted refugee status in the UK.</p>
+</article>
+<article class="timeline-item"><div class="timeline-date">9 March 2026</div><h3>CWS opens a compliance investigation</h3><p>The Director of Program Compliance confirmed that CWS was opening an investigation into the concerns I had reported about Calais in 2016 and requested further information and supporting material.</p></article><article class="timeline-item"><div class="timeline-date">11 March 2026</div><h3>CWS provides its written response</h3><p>After reviewing records and financial information, CWS stated that the person identified was not employed by it in 2016, had worked with CWS in 2024/25, and was no longer an employee. CWS said it had removed a legacy Burlington website and social-media accounts and could take no further action.</p></article><article class="timeline-item">
+<div class="timeline-date">23 March 2026</div>
+<h3>World Relief acknowledges receipt of material</h3>
+<p>Rhona Murungi, Director of Accountability and Safeguarding, confirmed receipt of seven PDF files and images or screenshots and requested further information.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">20 April 2026</div>
+<h3>Further World Relief correspondence</h3>
+<p>Jeffrey D. Ball asked me to send the report referred to in the correspondence.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">5 May 2026</div>
+<h3>USAID Office of Inspector General complaint</h3>
+<p>A complaint was submitted. Reference: C001877.</p>
+</article>
+<article class="timeline-item"><div class="timeline-date">2 June 2026</div><h3>Care4Calais sends its final written response</h3><p>Rebecca Amoss stated that Care4Calais had reviewed records and spoken with people involved in 2016 but could not find evidence that the individual identified was employed by, volunteered with or otherwise connected to the organisation. The response said records had been retained and that Care4Calais would cooperate with lawful requests from relevant authorities.</p></article><article class="timeline-item">
+<div class="timeline-date">1 July 2026</div>
+<h3>Home Office Independent Examiner of Complaints final report</h3>
+<p>Report 2024-3158 upheld complaint element B concerning failures in the warning-letter disciplinary process. Complaint element A was not upheld. The report also identified additional service failures and made recommendations to UKVI.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2026 · Reference date not published</div>
+<h3>UNHCR Inspector General’s Office</h3>
+<p>Complaint reference COM-26-0264 concerning the author's allegations in the refugee setting. No final finding is claimed here.</p>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">Date and reference withheld</div>
+<h3>British police complaint</h3>
+<p>I confirm that I submitted a formal complaint to the British police. I understand that police are investigating. The Metropolitan Police Service in London has been made aware, and the UK Home Office has also been informed. The police reference number is not published here.</p>
+</article>
+</div>
+<div class="notice">Dates for personal events are approximate unless a specific date is shown. Dates in official complaint records are taken from the correspondence or report described in the Documentation section.</div>
+</div>
+</section>
+<section class="section" id="documentation">
+<div class="container">
+<div class="section-heading">
+<div class="section-number">04 — Records &amp; Materials</div>
+<h2>Documentation &amp; Evidence</h2>
+<p class="section-intro">A record of complaints, official correspondence and institutional responses. Each item is described according to what the available document establishes; allegations and personal testimony are identified separately from formal findings.</p>
+<div aria-label="Supporting documents" class="document-index">
+<h3 class="document-index-title">Open supporting documents</h3>
+<a class="button" href="documents/IEC-Final-Report-2024-3158-Redacted.pdf" rel="noopener noreferrer" target="_blank">View redacted IEC final report</a>
+
+<a class="button" href="documents/Care4Calais-final-response-redacted.pdf" rel="noopener noreferrer" target="_blank">Care4Calais final response</a>
+<a class="button" href="documents/CWS-complaint-and-investigation-opening-redacted.pdf" rel="noopener noreferrer" target="_blank">CWS investigation opening</a>
+<a class="button" href="documents/CWS-investigation-response-redacted.pdf" rel="noopener noreferrer" target="_blank">CWS written response</a>
+</div>
+<div class="gold-line"></div>
+</div>
+<div class="cards">
+<article class="card">
+<div class="card-number">01</div>
+<h3>UNHCR — Inspector General’s Office</h3>
+<p><strong>Reference: COM-26-0264</strong></p>
+<p>A complaint submitted to the UNHCR Inspector General’s Office concerning my allegations of exploitation and abuse in a refugee setting. The reference is recorded here. I am not claiming that a final finding has been made.</p>
+<span class="record-status">Complaint reference recorded · Outcome not stated</span>
+</article>
+<article class="card">
+<div class="card-number">02</div>
+<h3>USAID — Office of Inspector General</h3>
+<p><strong>Reference: C001877 · Submitted 5 May 2026</strong></p>
+<p>A complaint submitted to the USAID Office of Inspector General. This page records the submission date and reference without implying an outcome that has not been documented here.</p>
+<span class="record-status">Complaint submitted · Outcome not stated</span>
+</article>
+<article class="card">
+<div class="card-number">03</div>
+<h3>UK Home Office — Independent Examiner of Complaints</h3>
+<p><strong>Reference: 2024-3158 · Final report: 1 July 2026</strong></p>
+<p>The report concerned complaints about UK Visas and Immigration (UKVI), Clearsprings Ready Homes (CRH) and accommodation subcontractor SBHL. It <strong>did not uphold complaint element A</strong>, which concerned the 6 December 2023 incident and alleged subsequent threats. It <strong>upheld complaint element B</strong> because the warning letter issued on 27 October 2023 was not preceded by the required formal disciplinary process and lacked required information.</p>
+<p>The report also identified delays in complaint responses, failures to obtain or review relevant evidence including video footage, poor record-keeping and staff identification concerns. UKVI was recommended to apologise for service failures, consider removing warning letters dated 23 October and 7 December 2023, and make a <strong>£100 consolatory payment</strong>. UKVI agreed to complete the recommendations within four weeks of the report.</p>
+<span class="record-status">Final report issued · Element B upheld · Element A not upheld</span>
+<a class="button document-button" href="documents/IEC-Final-Report-2024-3158-Redacted.pdf" rel="noopener noreferrer" target="_blank">View redacted IEC final report (1 July 2026)</a></article>
+<article class="card">
+<div class="card-number">04</div>
+<h3>Care4Calais — Board’s Final Response</h3>
+<p>The final response was signed by <strong>Wilf Sullivan, Chair of the Board of Trustees</strong>. Care4Calais said its review took about one month and included historical records and consultation with current and former staff and leadership. It said it could not establish that the individual I identified had been employed by, volunteered with or otherwise connected to Care4Calais in 2016.</p>
+<p>Care4Calais referred to an email from another organisation visiting Calais in May 2016 on which the individual was copied, but said this did not establish a Care4Calais connection. It also said its volunteers did not wear lanyards in Calais at that time. The organisation stated that it had not determined the full circumstances of the alleged abuse and made no findings about other individuals or alleged criminal activity.</p>
+<p>I remain dissatisfied with aspects of the response and have raised questions about earlier communications, including matters involving Nani and permits. Care4Calais said that it had not received a formal police request for its investigation material at the time of its letter. That statement reflects its position at that time; I now report that a formal police complaint has been submitted.</p>
+<span class="record-status">Final organisational response · Findings disputed by the author</span>
+<p>The correspondence also records the earlier safeguarding enquiries. On 23 February 2026, the Head of Safeguarding said that the 2016 records were incomplete and that enquiries were continuing with staff and volunteers from that period. On 10 March, she said that the organisation had no evidence that the person named had been a Care4Calais volunteer, while confirming that the investigation was still being completed. On 2 April, she said the investigation was complete and offered to go through the outcome with me; further arrangements for a meeting continued into April.</p><p>On 2 June 2026, Rebecca Amoss, Field Operations Manager, wrote that Care4Calais had reviewed its records and spoken with people involved with the organisation in 2016. The organisation said it could not find evidence that the individual I identified had been employed by, volunteered with or otherwise connected to Care4Calais, and could not establish which other organisation, if any, the individual may have been involved with. It said records relating to my concerns had been retained and that it would cooperate with lawful requests from police or another relevant authority.</p><p>During my complaint, I also told Care4Calais that I understood Nani to have been a volunteer with the organisation. I raised this as information I wanted the investigators to examine alongside accounts from other volunteers, whose identities I am withholding for their privacy and safety. I also raised my concern that people who approached and exploited me may have entered the camp using permits, authorisations or access arrangements connected with Care4Calais. I asked the organisation to examine how those people obtained access and how the information and witness accounts I supplied had been assessed. I cannot independently establish from the published correspondence who issued any permit or whether a particular permit was used by the people concerned; this remains a question I asked the organisation to investigate.</p><p>I also asked about sharing the investigation findings with the police and other relevant bodies. Care4Calais stated that it had not received a formal police request for the investigation findings or associated records, and that confidential material could not automatically be disclosed to other organisations without considering legal authority, data protection and the privacy rights of people involved. I remain concerned that this left important information unavailable for independent scrutiny at the time, and I want the relevant authorities to make any appropriate formal requests for the records.</p><p>I strongly disagree with the adequacy of the process and remain dissatisfied with the way my complaint was handled. I believe the investigation contained inconsistencies and did not adequately address information and witness accounts available to me, including information from volunteers whose identities I do not wish to publish. I am also concerned about whether relevant records, evidence and the circumstances in which people entered the camp using organisational permissions or credentials were properly examined and preserved. I cannot establish from the correspondence alone that evidence was deliberately deleted or manipulated; I am asking for the handling and retention of evidence, witness accounts, any relevant permits or access records, and the basis for the conclusions to be independently reviewed. The organisation’s response did not determine the full circumstances of the alleged sexual exploitation or make findings about the other people I described.</p><a class="button document-button" href="documents/Care4Calais-final-response-redacted.pdf" rel="noopener noreferrer" target="_blank">View redacted Care4Calais final response (2 June 2026)</a></article><article class="card"><div class="card-number">05</div><h3>Church World Service (CWS) — Compliance Investigation</h3><p>On 9 March 2026, Massimo Lowicki-Zucca, Director of Program Compliance, confirmed that CWS was opening an investigation under its complaints and grievance procedures into the allegations I had reported concerning my experiences in Calais in 2016 and my interactions with Meagan McManus-Khliefat. He said the review would gather relevant information and documentary evidence, assess whether the complaint could be acted upon, and follow the appropriate procedures. CWS asked me for further details, dates, individuals and available documents.</p><p>In its subsequent correspondence, CWS explained that its review was focused on whether and in what circumstances the name of Church World Service may have been misused. It stated that Meagan McManus was not a CWS employee in or around 2016 and that it had not identified CWS programmes, activities or partnerships in Calais at that time. CWS said it would check its financial records and could only rely on information and documentation supplied by me because it had no authority to question her directly.</p><p>In a response dated 11 March 2026, the Director said that, after reviewing company records and financial information, CWS could confirm that Ms McManus was not employed by CWS or its affiliates at the time of the events described. The response stated that she had worked with CWS in 2024/25, but had not been a CWS employee for at least a year. It also said that a website and social-media accounts left over from the closed Burlington office had been taken down after I brought them to the organisation’s attention. CWS concluded that it had no authority over Ms McManus and could take no further action.</p><p>My complaint to CWS was also intended to ask whether its name had been used in the context of offers of assistance and access to vulnerable refugees. The correspondence records the organisation’s review of possible misuse of its name; it does not establish whether the alleged conduct occurred, identify who may have facilitated access to the camp, or resolve my wider allegations. I consider these remaining questions important and ask that any relevant evidence, witness accounts and possible use of organisational identity or access be examined by an independent body.</p><a class="button document-button" href="documents/CWS-complaint-and-investigation-opening-redacted.pdf" rel="noopener noreferrer" target="_blank">View redacted CWS complaint and investigation-opening correspondence</a><a class="button document-button" href="documents/CWS-investigation-response-redacted.pdf" rel="noopener noreferrer" target="_blank">View redacted CWS investigation response (11 March 2026)</a><span class="record-status">Investigation opened · Written response received 11 March 2026 · Further action declined by CWS</span></article>
+<article class="card">
+<div class="card-number">06</div>
+<h3>World Relief — Accountability &amp; Safeguarding</h3>
+<p>On <strong>23 March 2026</strong>, <strong>Rhona Murungi</strong>, Director of Accountability and Safeguarding, confirmed receipt of seven PDF files and images or screenshots. Her correspondence requested further information, including witness and organisational contacts and details of reports or complaints. I state that I supplied additional information.</p>
+<p>On <strong>20 April 2026</strong>, <strong>Jeffrey D. Ball</strong> asked me to send the report referred to in the correspondence. As of <strong>5 December 2026</strong>, I report that I have not received a final response.</p>
+<span class="record-status">Correspondence recorded · Awaiting final response, according to the author</span>
+</article>
+<article class="card">
+<div class="card-number">07</div>
+<h3>British Police — Metropolitan Police Service</h3>
+<p>I confirm that I submitted a <strong>formal complaint to the British police</strong>. I understand that the police are investigating the matter. The <strong>Metropolitan Police Service</strong> in London has been made aware, and the <strong>UK Home Office</strong> has also been informed.</p>
+<p>The police complaint reference number is intentionally not published on this website at this stage. This entry records my account of the complaint and the current status as I understand it; it does not announce a police finding or conclusion.</p>
+<span class="record-status">Formal complaint submitted · Investigation understood to be ongoing · Reference withheld</span>
+</article>
+<article class="card">
+<div class="card-number">08</div>
+<h3>Other Organisations and Correspondence</h3>
+<p>Other organisations referred to in my wider correspondence or efforts to seek support include <strong>Church World Service (CWS), Pilgrim Foundation and Refugee Council</strong>. References to these organisations on this page do not mean that any of them has been found responsible for the alleged conduct.</p>
+<p>I have also sought to raise concerns with relevant authorities and people working in journalism. Any additional complaint, response or formal finding will be listed only when its status and supporting record can be described accurately.</p>
+<span class="record-status">Additional contacts · Status varies</span>
+</article>
+<article class="card">
+<div class="card-number">09</div>
+<h3>Personal Testimony &amp; Supporting Material</h3>
+<p>My first-hand recollections, photographs, messages, correspondence and other supporting material are being organised chronologically. The existence of an item does not automatically prove every allegation connected with it. Publication will depend on relevance, verification, consent and protection of private information.</p>
+<span class="record-status">Under review · Redaction required before publication</span>
+</article>
+<article class="card"><div class="card-number">10</div><h3>Independent reporting on exploitation and safeguarding risks in Calais</h3><p>Contemporaneous reporting documented wider concerns about sexual exploitation and abuse in the Calais Jungle. On 22 September 2016, The Independent reported allegations that some volunteers were sexually exploiting refugees, including children, and reported that UNHCR called on charities to adopt zero-tolerance policies. The article also described concerns raised by charity leaders about predatory behaviour and the difficulty of controlling unaffiliated volunteers.</p><a href="https://www.independent.co.uk/news/world/europe/calais-jungle-volunteers-sex-refugees-allegations-facebook-care4calais-a7312066.html" rel="noopener noreferrer" target="_blank">Read The Independent report (22 September 2016)</a><p>On 5 March 2016, The Independent also reported claims by medical volunteers that teenage boys in the Calais Jungle had been sexually assaulted, and raised concerns about the lack of child-protection measures in the camp. This is contemporaneous reporting about wider safeguarding concerns, not proof of the individual events in my account.</p><a href="https://www.the-independent.com/news/world/europe/calais-jungle-refugee-children-being-raped-in-camp-aid-workers-claim-a6912711.html" rel="noopener noreferrer" target="_blank">Read The Independent report on allegations concerning children (5 March 2016)</a><p>On 14 June 2016, The Independent reported on UNICEF research describing sexual exploitation and other forms of abuse affecting refugee children in camps in northern France, including Calais and Dunkirk. This provides wider context about the risks faced by vulnerable people in the camps at that time; it does not establish what happened in my individual case.</p><a href="https://www.the-independent.com/news/world/europe/refugee-children-being-sexually-exploited-and-forced-into-crime-by-traffickers-in-northern-france-says-unicef-a7079446.html" rel="noopener noreferrer" target="_blank">Read The Independent report on UNICEF findings (14 June 2016)</a><p>A UNICEF-backed report, covered by The Guardian in June 2016, described unaccompanied children in camps in northern France, including Calais, facing sexual violence and exploitation by traffickers. The reporting gives wider context to the risks faced by people in the camps; it does not identify Meagan McManus or prove the individual events described in my testimony.</p><a href="https://www.theguardian.com/world/2016/jun/13/traffickers-exploiting-young-refugees-french-camps-unicef" rel="noopener noreferrer" target="_blank">Read The Guardian report on the UNICEF findings (13 June 2016)</a><p>The UNICEF report itself, Neither Safe nor Sound, collected accounts from children in several camps and documented sexual exploitation, violence and coercion. It provides independent background evidence about conditions and risks in the region at that time, not a finding about my individual case.</p><a href="https://www.unicef.org.uk/wp-content/uploads/2016/06/Unicef_NeitherSafeNorSound.pdf" rel="noopener noreferrer" target="_blank">Read the UNICEF report: Neither Safe nor Sound</a><span class="record-status">Independent background reporting · Not a finding on the individual allegations</span></article></div>
+<div class="notice"><strong>Important distinction:</strong> A complaint reference confirms that a matter was submitted or recorded; it does not, by itself, establish that an allegation is proven. The Independent Examiner’s findings relate to the separate UK accommodation complaint and must not be read as findings about the allegations in Syria, Germany or France. The Care4Calais letter records that organisation’s own investigation and conclusion; it did not determine the full circumstances of the abuse I allege.</div>
+<div class="notice"><strong>Privacy and safety:</strong> Police reference numbers, identity documents, home addresses, private email addresses, witness contact details and unredacted sensitive records are not published here. Any material made public should first be reviewed and redacted.</div>
+</div>
+</section>
+<section class="section" id="investigation">
+<div class="container">
+<div class="section-heading">
+<div class="section-number">05 — Truth &amp; Accountability</div>
+<h2>Investigation &amp; Current Status</h2>
+<p class="section-intro">This section distinguishes the matters I have reported, the written responses I have received, and the conclusions that have or have not been reached.</p>
+<div class="gold-line"></div>
+</div>
+<div class="status-list">
+<article class="status-item">
+<h3>British Police</h3>
+<p>I have submitted a formal complaint. I understand that the police are investigating. The Metropolitan Police Service in London has been made aware. The reference number is not published.</p>
+<span class="status-label">Ongoing, according to the author</span>
+</article>
+<article class="status-item">
+<h3>UK Home Office</h3>
+<p>The Home Office has been informed of the matter. Separately, the Independent Examiner of Complaints issued a final report on complaint reference 2024-3158 concerning UKVI and asylum accommodation service failures.</p>
+<span class="status-label">Informed · Separate complaint report issued</span>
+</article>
+<article class="status-item">
+<h3>UNHCR Inspector General’s Office</h3>
+<p>Complaint reference COM-26-0264 has been recorded on this website. No final finding is claimed.</p>
+<span class="status-label">Outcome not stated</span>
+</article>
+<article class="status-item">
+<h3>USAID Office of Inspector General</h3>
+<p>Complaint reference C001877, submitted on 5 May 2026. No outcome is claimed on this page.</p>
+<span class="status-label">Outcome not stated</span>
+</article>
+<article class="status-item">
+<h3>Care4Calais</h3>
+<p>The Board issued a final response stating it could not establish an organisational connection for the individual identified. It did not determine the full circumstances of the alleged abuse. I dispute aspects of its handling and conclusion. The organisation later confirmed in writing that it had reviewed records and spoken with people involved in 2016, but said it found no evidence of a connection. I dispute the adequacy of the process and ask for independent review of the evidence, witness accounts, access records and record-retention issues.</p>
+<span class="status-label">Final response · Disputed by the author</span>
+</article><article class="status-item"><h3>Church World Service (CWS)</h3><p>CWS confirmed that it opened a compliance investigation on 9 March 2026. On 11 March 2026, its Director of Program Compliance said that the person identified was not employed by CWS in 2016, had worked with CWS in 2024/25, and was no longer a CWS employee for at least a year. CWS said its review concerned possible misuse of the organisation’s name and that it had no authority to take further action. This response does not determine the wider allegations in my testimony.</p><span class="status-label">Investigation opened · Response received · No further CWS action</span></article>
+<article class="status-item">
+<h3>World Relief</h3>
+<p>Receipt of supporting files was acknowledged in March 2026 and further correspondence followed in April 2026. I report that no final response had been received by 5 December 2026.</p>
+<span class="status-label">Awaiting final response, according to the author</span>
+</article>
+</div>
+<div class="principles">
+<article class="principle">
+<h3>Accuracy</h3>
+<p>Dates, names, spellings and durations are marked as approximate wherever I cannot verify them.</p>
+</article>
+<article class="principle">
+<h3>Transparency</h3>
+<p>My testimony, third-party information, institutional responses and formal findings are kept separate.</p>
+</article>
+<article class="principle">
+<h3>Accountability</h3>
+<p>Relevant authorities are asked to examine the evidence within their powers and responsibilities.</p>
+</article>
+</div>
+<div class="notice">No person or organisation is described as criminally responsible on this website unless an authoritative finding supports that statement. Allegations are attributed to my testimony; responses are described as the relevant organisation presented them.</div>
+</div>
+</section>
+<section class="section contact-section" id="contact">
+<div class="container">
+<div class="section-heading">
+<div class="section-number">06 — Get in Touch</div>
+<h2>Contact &amp; Enquiries</h2>
+<p class="section-intro">For legitimate journalistic, legal, academic or human rights enquiries, a secure contact method will be added here after it has been created and tested.</p>
+<div class="gold-line" style="margin-left:auto;margin-right:auto;"></div>
+</div>
+<p class="contact-note">Please do not send confidential documents or sensitive personal information through an unverified contact channel.</p>
+<a class="button" href="#top" style="margin-top:30px;">Back to Top ↑</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-brand">THE SEARCH FOR JUSTICE</div>
+<div class="footer-tagline">Human Rights · Truth · Dignity · Accountability</div>
+<p class="footer-disclaimer">This platform presents a personal testimony and documentation project. Allegations are attributed to the author and are not presented as proven findings unless an authoritative determination is identified. Institutional responses are summarised separately. Dates and names may be approximate where stated. Sensitive personal information and original evidence should be protected.</p>
+<div class="copyright">© 2026 The Search for Justice. All rights reserved.</div>
+</footer>
+<script>
+    // Load the testimony from a separate file so future story edits do not require changing index.html.
+    fetch('./story.html')
+      .then(response => {
+        if (!response.ok) throw new Error('The story file could not be loaded.');
+        return response.text();
+      })
+      .then(html => {
+        const target = document.getElementById('story-content');
+        target.innerHTML = html;
+        target.classList.remove('story-loading');
+      })
+      .catch(() => {
+        const target = document.getElementById('story-content');
+        target.innerHTML = 'The testimony could not be loaded. Please check that story.html is in the same folder as index.html.';
+      });
+  </script><script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
