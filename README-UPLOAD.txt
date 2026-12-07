@@ -1,29 +1,12 @@
-THE SEARCH FOR JUSTICE — FINAL WEBSITE PACKAGE
-================================================
+THE SEARCH FOR JUSTICE — UPDATED PUBLICATION PACKAGE
 
-Upload all files in this folder to the root of the GitHub Pages repository.
+Upload all files in this folder to the ROOT of the existing GitHub Pages repository.
+Choose to replace files with the same names when GitHub asks. Do not delete the existing repository contents.
 
-Main page: index.html
-Supporting story file: story.html
-Organisation register: organisations.json
-Cover image: cover.jpeg
+This update preserves the previous index/story and document set, and adds: hotel testimony and supplied videos/photos; safeguarding section; contact email; privacy and permitted-sharing statement; Charity Commission review acknowledgement; and corrected exact filename for the redacted Metropolitan Police report.
 
-The main page contains the full testimony and evidence index. The separate story.html
-and organisations.json are retained as supporting project files; the current index.html
-does not depend on them to render the main page.
+The IEC report is reproduced as supplied in the prior package. Its actual findings are limited: complaint element A was not upheld; complaint element B was upheld in relation to procedural failures; recommendations included an apology, consideration of removing warning letters, and a £100 consolatory payment. The report does not make a finding of racism or sexual abuse.
 
-Included documents are substantive reports, final organisational responses, and
-official complaint outcomes. Routine acknowledgements are not included.
+The hotel narrative is clearly labelled as the author's account. Media are presented as material supplied for review, not as proof of matters not visibly established by them.
 
-IMPORTANT CONTENT NOTE
-The Metropolitan Police paragraph has been updated to reflect its 3 December 2026
-complaint outcome report and the MOPAC review deadline stated in that report:
-1 January 2027. The report says a review considers whether complaint handling was
-reasonable and proportionate; it does not reinvestigate the complaint.
-
-The website distinguishes personal testimony, organisational responses, and formal
-findings. Allegations in the testimony remain attributed to the author's account and
-are not presented as findings by an authority.
-
-Before making the repository public, check the redactions and confirm that all
-personal information and third-party details are suitable for publication.
+Before public deployment, the author should personally check every document and media file for private information, including faces, voices, names, metadata and third-party personal data.
